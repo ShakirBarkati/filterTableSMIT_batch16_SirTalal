@@ -211,7 +211,7 @@ function render() {
   showCarsCardEl.innerHTML = "";
   for (let car of carArr) {
     let carCardEl = document.createElement("div");
-    carCardEl.classList.add("col-md-4","mb-4");
+    carCardEl.classList.add("col-md-4", "mb-4");
     carCardEl.innerHTML = `<div class="card">
         <div class="card-header mt-2">${car.name}</div>
         <div class="card-body">
@@ -222,10 +222,45 @@ function render() {
       </div>`;
     showCarsCardEl.appendChild(carCardEl);
   }
-  
 }
 
 render();
 
-// serching 
-let 
+// Serching and filtering cards rendaring
+function filteringCardsShowing(filteringArr) {
+  showCarsCardEl.innerHTML = "";
+  for (let car of filteringArr) {
+    let carCardEl = document.createElement("div");
+    carCardEl.classList.add("col-md-4", "mb-4");
+    carCardEl.innerHTML = `<div class="card">
+        <div class="card-header mt-2">${car.name}</div>
+        <div class="card-body">
+          <h5 class="card-title">${car.tagline} | ${car.category}</h5>
+          <p class="card-text">${car.fuel}</p>
+          <a href="#" class="btn btn-primary">${car.price}</a>
+        </div>
+      </div>`;
+    showCarsCardEl.appendChild(carCardEl);
+  }
+}
+
+// serching
+let selectCategoryEl = document.getElementById("selectCategory");
+let serchingValEl = document.getElementById("serchingVal");
+
+function searching() {
+  let serchingVal = serchingValEl.value.trim().toLowerCase();
+  let selectedCategory = selectCategoryEl.value;
+  serchingVal = serchingVal.replace(/[^a-zA-Z0-9]/g, "");
+  let filteredCars = carArr.filter((car) => {
+    return (
+      car.name.toLowerCase().includes(serchingVal) &&
+      (selectedCategory === "" || car.category === selectedCategory)
+    );
+  });
+  render(filteredCars);
+  filteringCardsShowing(filteredCars);
+}
+
+selectCategoryEl.addEventListener("change", searching);
+serchingValEl.addEventListener("input", searching);
