@@ -1,0 +1,31 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+env/
+VIRTUAL_ENV/
+
+# Distributions / builds
+dist/
+build/
+*.egg-info/
+
+# Environment variables
+.env
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+*.log
+
+# Archive files (ZIP, RAR, TAR, etc.) - Yeh line add karen
+*.zip
+*.tar.gz
+*.rar
